@@ -1,0 +1,295 @@
+:root {
+  /* palette — clinical but warm */
+  --paper: #f4f6f3;
+  --surface: #ffffff;
+  --ink: #18211d;
+  --muted: #5e6a63;
+  --faint: #8a958e;
+  --line: #dde4de;
+  --line-strong: #c5cfc7;
+
+  --pine: #1f4d3f;
+  --pine-bright: #2e6b57;
+  --pine-wash: #e9f0ec;
+
+  --amber: #b9722a;
+  --amber-wash: #f6ecdf;
+
+  --danger: #9c3b2e;
+
+  /* mode accents */
+  --clin: #1f4d3f;
+  --clin-wash: #e9f0ec;
+  --pt: #8a5a1f;
+  --pt-wash: #f6ecdf;
+
+  --radius: 4px;
+  --radius-lg: 8px;
+  --maxw: 1080px;
+
+  --serif: "IBM Plex Serif", Georgia, serif;
+  --sans: "IBM Plex Sans KR", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- data / mono labels (the clinical voice) ---------- */
+.tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.tag.biomarker { color: var(--pine); border-color: var(--pine); background: var(--pine-wash); }
+.tag.line { color: var(--ink); border-color: var(--line-strong); }
+.tag.amber { color: var(--amber); border-color: var(--amber); background: var(--amber-wash); }
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px; gap: 16px;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand .mark {
+  font-family: var(--serif); font-weight: 600; font-size: 21px;
+  letter-spacing: -0.01em; color: var(--ink);
+}
+.brand .mark .dot { color: var(--pine-bright); }
+.brand .sub {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--faint);
+}
+.header-controls { display: flex; align-items: center; gap: 10px; }
+
+/* toggles */
+.toggle {
+  display: inline-flex; border: 1px solid var(--line-strong);
+  border-radius: 999px; overflow: hidden; background: var(--surface);
+}
+.toggle button {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.03em; padding: 6px 12px; border: none;
+  background: transparent; color: var(--muted); cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.toggle button.active { background: var(--pine); color: #fff; }
+.toggle.mode button.active { background: var(--pt); }
+
+/* ---------- hero ---------- */
+.hero { padding: 72px 0 40px; }
+.hero .eyebrow {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--pine-bright); margin-bottom: 18px;
+}
+.hero h1 {
+  font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 18px; max-width: 18ch;
+}
+.hero h1 em { font-style: italic; color: var(--pine-bright); }
+.hero p.lede {
+  font-size: 17px; color: var(--muted); max-width: 54ch; margin: 0 0 28px;
+}
+
+/* ---------- disclaimer banner ---------- */
+.disclaimer {
+  display: flex; gap: 12px; align-items: flex-start;
+  border: 1px solid var(--amber); background: var(--amber-wash);
+  border-radius: var(--radius-lg); padding: 14px 16px;
+  font-size: 13.5px; color: #6b4413; line-height: 1.5;
+}
+.disclaimer .ico { flex: none; margin-top: 1px; }
+.disclaimer strong { color: var(--amber); }
+
+/* ---------- section heads ---------- */
+.section { padding: 40px 0; }
+.section-head {
+  display: flex; align-items: baseline; gap: 14px;
+  border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 28px;
+}
+.section-head .num {
+  font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: 0.05em;
+}
+.section-head h2 {
+  font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- cancer grid ---------- */
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); padding: 22px; cursor: pointer;
+  transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s;
+  display: flex; flex-direction: column; min-height: 168px;
+}
+.card:hover {
+  border-color: var(--pine); transform: translateY(-2px);
+  box-shadow: 0 8px 28px -18px rgba(31,77,63,0.5);
+}
+.card .cat {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--faint); margin-bottom: 12px;
+}
+.card h3 {
+  font-family: var(--serif); font-weight: 500; font-size: 20px;
+  margin: 0 0 8px; line-height: 1.2;
+}
+.card .sub { font-size: 13px; color: var(--muted); }
+.card .overview { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; flex: 1; }
+.card .foot {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+}
+.card .foot .count { font-family: var(--mono); font-size: 12px; color: var(--pine); }
+.card .foot .arrow { color: var(--pine); font-size: 18px; }
+
+/* ---------- pathway rail (signature) ---------- */
+.pathway { position: relative; padding-left: 36px; }
+.pathway::before {
+  content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px;
+  width: 2px; background: linear-gradient(var(--pine), var(--line-strong));
+}
+.proto-node { position: relative; margin-bottom: 18px; }
+.proto-node::before {
+  content: ""; position: absolute; left: -30px; top: 22px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--surface); border: 2.5px solid var(--pine); z-index: 1;
+}
+.proto-node[data-line="2"]::before { border-color: var(--amber); }
+.proto-node[data-line="3"]::before { border-color: var(--faint); }
+
+.proto-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); padding: 20px;
+  transition: border-color 0.18s;
+}
+.proto-card:hover { border-color: var(--line-strong); }
+.proto-card .top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px;
+}
+.proto-card h3 {
+  font-family: var(--serif); font-weight: 500; font-size: 19px;
+  margin: 0 0 6px; line-height: 1.25;
+}
+.proto-card .intent { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.proto-card .drugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.drug-chip {
+  display: inline-flex; flex-direction: column; gap: 1px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  padding: 6px 11px; background: var(--paper); cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.drug-chip:hover { border-color: var(--pine); background: var(--pine-wash); }
+.drug-chip .dn { font-weight: 600; font-size: 13.5px; }
+.drug-chip .dr { font-family: var(--mono); font-size: 10px; color: var(--faint); }
+
+/* mode-specific block */
+.mode-block {
+  border-radius: var(--radius); padding: 14px 16px; margin-top: 12px;
+  font-size: 14px; line-height: 1.55;
+}
+.mode-block.clin { background: var(--clin-wash); border-left: 3px solid var(--clin); }
+.mode-block.pt { background: var(--pt-wash); border-left: 3px solid var(--pt); }
+.mode-block .row { display: flex; gap: 10px; padding: 4px 0; }
+.mode-block .k {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--muted); flex: none; width: 110px; padding-top: 3px;
+}
+.mode-block .v { flex: 1; }
+.mode-block .v.strong { font-weight: 500; }
+
+.sources {
+  margin-top: 12px; font-family: var(--mono); font-size: 11px; color: var(--faint);
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.sources span { border: 1px solid var(--line); border-radius: 3px; padding: 2px 6px; }
+
+/* ---------- detail header ---------- */
+.detail-head { padding: 40px 0 8px; }
+.back {
+  font-family: var(--mono); font-size: 12px; color: var(--muted);
+  display: inline-flex; gap: 6px; margin-bottom: 20px;
+}
+.back:hover { color: var(--pine); }
+.detail-head h1 {
+  font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 4vw, 40px);
+  margin: 0 0 10px; letter-spacing: -0.015em; line-height: 1.15;
+}
+.detail-head .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.detail-head .overview { font-size: 16px; color: var(--muted); max-width: 62ch; }
+.biomarker-note {
+  margin-top: 16px; font-size: 14px; color: var(--pine);
+  background: var(--pine-wash); border-radius: var(--radius);
+  padding: 12px 14px; border-left: 3px solid var(--pine);
+}
+
+/* drug detail */
+.drug-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+.def-row { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.def-row:last-child { border-bottom: none; }
+.def-row .k {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--muted); flex: none; width: 130px; padding-top: 2px;
+}
+.def-row .v { flex: 1; }
+.def-row .v.danger { color: var(--danger); }
+
+/* ---------- footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line); margin-top: 60px; padding: 40px 0;
+  font-size: 13px; color: var(--muted);
+}
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; }
+.site-footer a { color: var(--pine); }
+.site-footer .col { max-width: 42ch; }
+
+/* loading / empty */
+.state { padding: 80px 0; text-align: center; color: var(--muted); font-family: var(--mono); font-size: 13px; }
+
+/* focus visibility */
+:focus-visible { outline: 2px solid var(--pine-bright); outline-offset: 2px; border-radius: 2px; }
+
+@media (max-width: 560px) {
+  .mode-block .k, .def-row .k { width: 90px; }
+  .hero { padding: 48px 0 28px; }
+  .site-header .wrap { height: 56px; }
+  .brand .sub { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
